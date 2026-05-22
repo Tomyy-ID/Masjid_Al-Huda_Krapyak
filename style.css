@@ -1,0 +1,776 @@
+:root {
+
+    --primary: #0f766e;
+    --secondary: #14b8a6;
+
+    --bg: #f5f5f5;
+    --text: #0f172a;
+    --card: #ffffff;
+
+    --shadow:
+    0 10px 30px rgba(0,0,0,0.1);
+
+}
+
+/* DARK MODE */
+
+body.dark {
+
+    --bg: #0f172a;
+    --text: #f8fafc;
+    --card: #1e293b;
+
+}
+
+/* RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    background: var(--bg);
+    color: var(--text);
+
+    transition: 0.3s;
+
+    overflow-x: hidden;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+}
+
+/* TYPOGRAPHY */
+
+h1,h2,h3,h4,h5,h6 {
+
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+
+}
+
+/* NAVBAR */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 18px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(14px);
+
+    z-index: 999;
+
+    transition: 0.4s;
+
+}
+
+body.dark .navbar {
+
+    background:
+    rgba(15,23,42,0.75);
+
+}
+
+.navbar.scrolled {
+
+    background:
+    rgba(15,118,110,0.95);
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,0.2);
+
+}
+
+.nav-logo h1 {
+
+    color: white;
+
+    font-size:
+    clamp(22px,4vw,30px);
+
+    font-weight: 800;
+
+}
+
+.nav-menu {
+
+    display: flex;
+    gap: 30px;
+
+}
+
+.nav-menu a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+
+    position: relative;
+
+    transition: 0.3s;
+
+}
+
+.nav-menu a::after {
+
+    content: '';
+
+    position: absolute;
+
+    width: 0%;
+    height: 2px;
+
+    left: 0;
+    bottom: -6px;
+
+    background: white;
+
+    transition: 0.3s;
+
+}
+
+.nav-menu a:hover::after {
+
+    width: 100%;
+
+}
+
+.nav-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.theme-btn,
+.menu-toggle {
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 14px;
+
+    background:
+    rgba(255,255,255,0.15);
+
+    color: white;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+
+}
+
+.theme-btn:hover,
+.menu-toggle:hover {
+
+    transform:
+    scale(1.08);
+
+    background:
+    rgba(255,255,255,0.25);
+
+}
+
+.menu-toggle {
+
+    display: none;
+
+}
+
+/* HERO */
+
+.hero {
+
+    height: 100vh;
+
+    background:
+    url('images/masjid.jpg')
+    center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+
+    padding: 20px;
+
+}
+
+.overlay {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+    rgba(0,0,0,0.5);
+
+}
+
+.hero-content {
+
+    position: relative;
+    z-index: 2;
+
+    color: white;
+
+    animation:
+    fadeUp 1s ease;
+
+}
+
+.hero-content h1 {
+
+    font-size:
+    clamp(38px,8vw,72px);
+
+    font-weight: 800;
+
+    text-shadow:
+    0 5px 20px rgba(0,0,0,0.4);
+
+    margin: 12px 0;
+
+}
+
+.hero-content h2 {
+
+    font-size:
+    clamp(18px,4vw,28px);
+
+    font-weight: 600;
+
+}
+
+.hero-content p {
+
+    font-size:
+    clamp(14px,2vw,18px);
+
+    max-width: 700px;
+
+    margin: auto;
+
+    opacity: 0.95;
+
+    line-height: 1.8;
+
+}
+
+/* BUTTON */
+
+.hero-buttons {
+
+    margin-top: 30px;
+
+}
+
+.maps-btn {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f766e,
+        #14b8a6
+    );
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 15px 26px;
+
+    border-radius: 16px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.25);
+
+    transition: 0.3s;
+
+}
+
+.maps-btn:hover {
+
+    transform:
+    translateY(-5px);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.3);
+
+}
+
+/* SECTION */
+
+section {
+
+    padding: 90px 20px;
+
+}
+
+/* TITLE */
+
+.jadwal h2,
+.gallery h2,
+.contact h2,
+.maps-section h2 {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+
+    font-size:
+    clamp(28px,5vw,42px);
+
+    font-weight: 800;
+
+}
+
+/* CLOCK */
+
+.clock-card {
+
+    max-width: 550px;
+
+    margin: auto;
+
+    background: var(--card);
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+
+    backdrop-filter: blur(12px);
+
+}
+
+#clock {
+
+    font-size:
+    clamp(42px,8vw,64px);
+
+    font-weight: 800;
+
+    margin: 12px 0;
+
+    color: var(--primary);
+
+}
+
+/* GRID */
+
+.jadwal-grid,
+.gallery-grid,
+.contact-container {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap: 24px;
+
+}
+
+/* CARD */
+
+.jadwal-card,
+.contact-box {
+
+    background: var(--card);
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.4s;
+
+    backdrop-filter: blur(12px);
+
+}
+
+.jadwal-card:hover,
+.contact-box:hover {
+
+    transform:
+    translateY(-10px);
+
+}
+
+.jadwal-card h3,
+.contact-box h3 {
+
+    font-size: 22px;
+    font-weight: 700;
+
+}
+
+.jadwal-card p,
+.contact-box p {
+
+    font-size: 16px;
+
+    margin-top: 8px;
+
+}
+
+.jadwal-card p {
+
+    color: var(--primary);
+
+    font-size: 28px;
+    font-weight: 800;
+
+}
+
+/* GALLERY */
+
+.gallery-item {
+
+    overflow: hidden;
+    border-radius: 24px;
+
+}
+
+.gallery-item img {
+
+    width: 100%;
+    height: 260px;
+
+    object-fit: cover;
+
+    transition: 0.4s;
+
+}
+
+.gallery-item img:hover {
+
+    transform:
+    scale(1.08)
+    rotate(1deg);
+
+}
+
+/* MAPS */
+
+.maps-container {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.2);
+
+}
+
+.maps-container iframe {
+
+    width: 100%;
+    height: 450px;
+
+    border: none;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    background: #0f172a;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+}
+
+.social-media {
+
+    margin-bottom: 18px;
+
+}
+
+.social-media a {
+
+    color: white;
+
+    font-size: 24px;
+
+    margin: 0 12px;
+
+    transition: 0.3s;
+
+}
+
+.social-media a:hover {
+
+    color: #38bdf8;
+
+    transform:
+    translateY(-4px);
+
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+        translateY(40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+
+    .navbar {
+
+        padding: 16px 20px;
+
+    }
+
+    .hero {
+
+        height: 90vh;
+
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+    .nav-menu {
+
+        position: absolute;
+
+        top: 90px;
+        right: -100%;
+
+        width: 280px;
+
+        flex-direction: column;
+
+        background:
+        rgba(15,23,42,0.96);
+
+        padding: 30px;
+
+        border-radius: 22px;
+
+        transition: 0.4s;
+
+        backdrop-filter: blur(14px);
+
+    }
+
+    .nav-menu.active {
+
+        right: 20px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        padding: 15px;
+
+    }
+
+    .hero-content h1 {
+
+        font-size: 34px;
+
+    }
+
+    .hero-content p {
+
+        font-size: 15px;
+
+    }
+
+    .maps-btn {
+
+        width: 100%;
+
+        justify-content: center;
+
+    }
+
+    .jadwal-grid,
+    .gallery-grid,
+    .contact-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .maps-container iframe {
+
+        height: 320px;
+
+    }
+
+    section {
+
+        padding: 70px 15px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+
+        font-size: 28px;
+
+    }
+
+    .hero-content h2 {
+
+        font-size: 18px;
+
+    }
+
+    .hero-content p {
+
+        font-size: 14px;
+
+    }
+
+    .nav-menu {
+
+        width: 100%;
+
+        top: 80px;
+        right: -100%;
+
+        border-radius: 0;
+
+    }
+
+    .nav-menu.active {
+
+        right: 0;
+
+    }
+.maps-preview img {
+
+    width: 100%;
+    height: 450px;
+
+    object-fit: cover;
+
+    border-radius: 28px;
+
+    transition: 0.4s;
+
+}
+
+.maps-preview img:hover {
+
+    transform: scale(1.03);
+
+}
+
+@media (max-width: 768px) {
+
+    .maps-preview img {
+
+        height: 300px;
+
+    }
+
+}
